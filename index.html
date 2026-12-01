@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nome Cognome — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #ffffff;
+      color: #0a0a0a;
+    }
+    a.tech-link, button.tech-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.tech-link:hover, button.tech-link:hover {
+      background-color: #0a0a0a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+
+      <!-- COLONNA SINISTRA: Foto e info generali -->
+      <aside class="md:col-span-4 md:sticky md:top-12 border border-neutral-900 p-5">
+        <img
+          src="avatar.jpg"
+          alt="Foto profilo"
+          class="w-28 h-28 object-cover grayscale border border-neutral-900 mb-4"
+        />
+        <h1 class="text-lg font-bold tracking-tight">Nome Cognome</h1>
+        <p class="text-xs text-neutral-600 mt-1">Systems / Web / Tinkering</p>
+
+        <div class="border-t border-neutral-300 my-4 pt-4 text-xs space-y-2">
+          <p><span class="text-neutral-500">loc:</span> Remote</p>
+          <p><span class="text-neutral-500">status:</span> building small things</p>
+        </div>
+
+        <nav class="border-t border-neutral-300 pt-4 text-xs flex flex-col gap-2">
+          <a href="#progetti" class="tech-link w-fit">01. Progetti</a>
+          <a href="#note" class="tech-link w-fit">02. Note &amp; Log</a>
+          <a href="mailto:tu@email.it" class="tech-link w-fit">03. Contatti</a>
+        </nav>
+      </aside>
+
+      <!-- COLONNA DESTRA: Bio, Progetti e Mini-Blog -->
+      <main class="md:col-span-8 space-y-12">
+
+        <!-- Bio breve -->
+        <section>
+          <p class="text-sm leading-relaxed text-neutral-800">
+            Scrivo software essenziale, piccoli strumenti e appunti tecnici.
+            Preferisco soluzioni dirette, facili da leggere e senza sovrastrutture.
+          </p>
+        </section>
+
+        <!-- Progetti da _data/projects.yml -->
+        <section id="progetti" class="space-y-4">
+          <div class="border-b border-neutral-900 pb-2 flex items-baseline justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider">Progetti</h2>
+            <span class="text-xs text-neutral-500">selected</span>
+          </div>
+
+          <div class="divide-y divide-neutral-200 border-b border-neutral-200">
+            {% for project in site.data.projects %}
+              <article class="py-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="text-sm font-bold">
+                    <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="tech-link">
+                      {{ project.name }}
+                    </a>
+                  </h3>
+                  <span class="text-xs text-neutral-500">{{ project.stack }}</span>
+                </div>
+                <p class="text-xs text-neutral-700 mt-1 leading-relaxed">
+                  {{ project.desc }}
+                </p>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        <!-- Mini-blog secondario da _posts/ -->
+        <section id="note" class="space-y-4">
+          <div class="border-b border-neutral-900 pb-2 flex items-baseline justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider">Note &amp; Log</h2>
+            <span class="text-xs text-neutral-500">_posts</span>
+          </div>
+
+          <ul class="divide-y divide-neutral-200 border-b border-neutral-200 text-xs">
+            {% for post in site.posts %}
+              <li class="py-3">
+                <div class="flex items-baseline justify-between gap-4">
+                  <button
+                    type="button"
+                    onclick="togglePost('post-{{ forloop.index }}')"
+                    class="tech-link text-left font-medium cursor-pointer"
+                  >
+                    {{ post.title }}
+                  </button>
+                  <span class="text-neutral-500 shrink-0">{{ post.date | date: "%Y-%m-%d" }}</span>
+                </div>
+
+                <div
+                  id="post-{{ forloop.index }}"
+                  class="hidden mt-3 pt-3 border-t border-neutral-200 space-y-2 text-neutral-700 leading-relaxed"
+                >
+                  {{ post.content }}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function togglePost(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden");
+    }
+  </script>
+</body>
+</html>
 
