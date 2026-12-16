@@ -1,0 +1,7 @@
+{% assign bg = include.color | default: "bg-neutral-900" %}
+{% assign fg = include.fg | default: "text-white" %}
+{% assign icon_name = include.icon | default: "code-2" %}
+
+<div class="w-9 h-9 {{ bg }} {{ fg }} flex items-center justify-center shrink-0">
+  <i data-lucide="{{ icon_name }}" class="w-4 h-4"></i>
+</div>
