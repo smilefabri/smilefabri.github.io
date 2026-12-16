@@ -1,0 +1,67 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 | {{ site.data.me.username }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'JetBrains Mono', monospace; }
+    a.tech-link { text-decoration: underline; text-underline-offset: 3px; }
+    a.tech-link:hover { background-color: #0a0a0a; color: #ffffff; }
+    .dark a.tech-link:hover { background-color: #ffffff; color: #0a0a0a; }
+  </style>
+</head>
+<body class="antialiased bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-100 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <div class="max-w-5xl mx-auto px-6 py-12 min-h-screen flex flex-col">
+    <div class="flex justify-end mb-6">
+      {% include theme-toggle.html %}
+    </div>
+
+    <main class="flex-1 flex flex-col justify-center space-y-4 pb-24">
+      <p class="text-sm text-neutral-600 dark:text-neutral-400">error 404</p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Page not found.</h1>
+      <p class="text-sm text-neutral-800 dark:text-neutral-300 max-w-md">
+        La pagina che cerchi non esiste o è stata spostata.
+      </p>
+      <div class="pt-2 text-sm">
+        <a href="{{ '/' | relative_url }}" class="tech-link">&larr; torna alla home</a>
+      </div>
+    </main>
+
+    {% include footer.html %}
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        try {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    }
+  </script>
+</body>
+</html>

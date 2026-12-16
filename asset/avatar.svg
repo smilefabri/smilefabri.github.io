@@ -1,0 +1,10 @@
+<svg viewBox="0 0 36 36" fill="none" role="img" xmlns="http://www.w3.org/2000/svg" width="256" height="256">
+  <title>Smilefabri</title>
+  <rect width="36" height="36" fill="#fbbf24"/>
+  <rect x="-5" y="5" width="34" height="40" rx="17" fill="#2563eb"/>
+  <g transform="translate(-5 0) rotate(-10 18 18)">
+    <rect x="11.8" y="14" width="3" height="5.4" rx="1.5" fill="#ffffff"/>
+    <rect x="21.2" y="14" width="3" height="5.4" rx="1.5" fill="#ffffff"/>
+    <path d="M14 23.5c2.3 2.4 5.7 2.4 8 0" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+</svg>

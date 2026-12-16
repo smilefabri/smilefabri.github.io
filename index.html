@@ -1,211 +1,295 @@
 ---
 ---
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smilefabri</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class'
-    };
-  </script>
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    a.tech-link, button.tech-link {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    a.tech-link:hover, button.tech-link:hover {
-      background-color: #0a0a0a;
-      color: #ffffff;
-    }
-    .dark a.tech-link:hover, .dark button.tech-link:hover {
-      background-color: #ffffff;
-      color: #0a0a0a;
-    }
-  </style>
-  <script src="https://unpkg.com/lucide@latest"></script>
-</head>
-<body class="antialiased bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-100 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors">
 
-  <div class="max-w-5xl mx-auto px-6 py-12">
-    <div class="flex justify-end mb-6">
-      {% include theme-toggle.html %}
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-
-        <!-- COLONNA SINISTRA: Foto e info generali -->
-        <aside class="md:col-span-4 md:sticky md:top-12 space-y-5">
-            {% assign has_avatar = false %}
-            {% for file in site.static_files %}
-              {% if file.path == "/user.png" %}
-                {% assign has_avatar = true %}
-              {% endif %}
-            {% endfor %}
-
-            {% if has_avatar %}
-              <img
-                src="{{ site.data.me.avatar | relative_url }}"
-                alt="Foto profilo"
-                class="w-28 h-28 object-cover grayscale shrink-0"
-              />
-            {% else %}
-              <div class="w-28 h-28 dark:text-white flex items-center justify-center shrink-0 select-none font-bold text-4xl tracking-tight bg-blue-600 text-neutral-950">
-                {{site.data.me.initials | default: "JA"}}
-              </div>
-            {% endif %}
-
-          <div>
-            <h1 class="text-xl font-bold tracking-tight">{{site.data.username}}</h1>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{{site.data.me.role}}</p>
-          </div>
-
-          <div class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm space-y-2">
-            <p><span class="text-neutral-500">loc:</span> {{site.data.me.location}}</p>
-            <p><span class="text-neutral-500">status:</span>{{site.data.me.status}}</p>
-          </div>
-          <nav class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-col gap-2">
-              <a href="#progetti" class="tech-link w-fit"> Projects -> </a>
-              <a href="/notes.html" class="tech-link w-fit"> blog -> </a>
-            </nav>
-
-            <!-- Link social -->
-            {% if site.data.me.socials %}
-                <div class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-wrap gap-x-4 gap-y-2">
-                  {% for item in site.data.me.socials %}
-                    <a
-                      href="{{ item.url }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="tech-link w-fit"
-                    >
-                      {{ item.label }}
-                    </a>
-                  {% endfor %}
-                </div>
-              {% endif %}
-        </aside>
-
-      <!-- COLONNA DESTRA: Bio, Progetti e Mini-Blog -->
-      <main class="md:col-span-8 space-y-12">
-
-        <!-- Bio breve -->
-        <section class="space-y-3">
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
-            Hi there,
-          </h2>
-          <p class="text-sm leading-relaxed text-neutral-800 dark:text-neutral-300">
-              {{site.data.me.bio}}
-          </p>
-        </section>
-
-        <!-- Progetti da _data/projects.yml -->
-        <section id="progetti" class="space-y-4">
-          <div class="flex items-baseline justify-between border-b border-neutral-300 dark:border-neutral-800 pb-2">
-            <h2 class="text-xs uppercase tracking-widest text-neutral-500">Progetti.</h2>
-            <span class="text-xs text-neutral-500">selected</span>
-          </div>
-
-          {% assign featured_projects = site.data.projects | where: "featured", true %}
-          {% if featured_projects.size > 0 %}
-            <div class="divide-y divide-neutral-200 dark:divide-neutral-800/80">
-              {% for project in featured_projects limit: 3 %}
-                <article class="py-4 flex items-start justify-between gap-4">
-                  <div class="flex items-start gap-4 min-w-0">
-                    {% include project-icon.html icon=project.icon color=project.color fg=project.fg %}
-                    <div class="min-w-0">
-                      {% if project.repo and project.repo != "" %}
-                        <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer" class="font-semibold tech-link">
-                          {{ project.title }}
-                        </a>
-                      {% else %}
-                        <span class="font-semibold">{{ project.title }}</span>
-                      {% endif %}
-                      <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-                        {{ project.description }}
-                      </p>
-                    </div>
-                  </div>
-                  <span class="text-xs text-neutral-500 shrink-0 hidden sm:inline">
-                    {{ project.stack }}
-                  </span>
-                </article>
-              {% endfor %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ site.data.me.username }}</title>
+        {% feed_meta %}
+        <meta
+            name="description"
+            content="{{ site.data.me.bio | strip_html | truncate: 155 }}"
+        />
+        <meta property="og:title" content="{{ site.data.me.username }}" />
+        <meta
+            property="og:description"
+            content="{{ site.data.me.bio | strip_html | truncate: 155 }}"
+        />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                darkMode: "class",
+            };
+        </script>
+        <script>
+            (function () {
+                const saved = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+                if (saved === "dark" || (!saved && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                font-family: "JetBrains Mono", monospace;
+            }
+            a.tech-link,
+            button.tech-link {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            a.tech-link:hover,
+            button.tech-link:hover {
+                background-color: #0a0a0a;
+                color: #ffffff;
+            }
+            .dark a.tech-link:hover,
+            .dark button.tech-link:hover {
+                background-color: #ffffff;
+                color: #0a0a0a;
+            }
+        </style>
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <body
+        class="bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150"
+    >
+        <div class="max-w-5xl mx-auto px-6 py-12">
+            <div class="flex justify-end mb-6">
+                {% include theme-toggle.html %}
             </div>
-          {% else %}
-            <p class="text-sm text-neutral-500 py-4">Nessun progetto in evidenza.</p>
-          {% endif %}
 
-          <div class="pt-2 text-xs">
-            <a href="{{ '/projects.html' | relative_url }}" class="tech-link">all projects &rarr;</a>
-          </div>
-        </section>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+                <!-- COLONNA SINISTRA: Foto e info generali -->
+                <aside class="md:col-span-4 md:sticky md:top-12 space-y-5">
+                    {% if site.data.me.avatar %}
+                      <img
+                        src="{{ site.data.me.avatar | relative_url }}"
+                        alt="Foto profilo"
+                        class="w-36 h-36 object-cover shrink-0 rounded-xl"
+                      />
+                    {% else %}
+                      <div class="w-36 h-36 flex items-center justify-center shrink-0 select-none font-bold text-5xl tracking-tight bg-blue-600 text-white rounded-xl">
+                        {{ site.data.me.initials | default: "SF" }}
+                      </div>
+                    {% endif %}
 
-        <!-- Mini-blog secondario da _posts/ -->
-        <section id="note" class="space-y-4">
-          <div class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider">Blog.</h2>
-            <span class="text-xs text-neutral-500">_posts</span>
-          </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight">
+                            {{site.data.me.username}}
+                        </h1>
+                        <p
+                            class="text-sm text-neutral-600 dark:text-neutral-400 mt-1"
+                        >
+                            {{site.data.me.role}}
+                        </p>
+                    </div>
 
-          <ul class="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 text-xs">
-            {% for post in site.posts limit:3 %}
-              <li class="py-3">
-                <div class="flex items-baseline justify-between gap-4">
-                  <a
-                    href="{{ post.url | relative_url }}"
-                    class="tech-link text-left font-medium cursor-pointer"
-                  >
-                    {{ post.title }}
-                  </a>
-                  <span class="text-neutral-500 shrink-0">{{ post.date | date: "%Y-%m-%d" }}</span>
-                </div>
-              </li>
-            {% endfor %}
-          </ul>
+                    <div
+                        class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm space-y-2"
+                    >
+                        <p class="grid grid-cols-[4.5rem_1fr]">
+                            <span class="text-neutral-500">loc:</span
+                            ><span>{{ site.data.me.location }}</span>
+                        </p>
+                        <p class="grid grid-cols-[4.5rem_1fr]">
+                            <span class="text-neutral-500">status:</span
+                            ><span>{{ site.data.me.status }}</span>
+                        </p>
 
-          {% if site.posts.size > 3 %}
-            <a href="{{ '/notes.html' | relative_url }}" class="inline-block mt-3 text-xs underline underline-offset-4 hover:opacity-70">
-              see more posts ->
-            </a>
-          {% endif %}
-        </section>
+                    </div>
+                    <nav class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-col gap-2">
+                      <a href="{{ '/projects.html' | relative_url }}" class="tech-link w-fit">Projects &rarr;</a>
+                      <a href="{{ '/notes.html' | relative_url }}" class="tech-link w-fit">Blog &rarr;</a>
+                      {% if site.data.me.cv %}
+                        <a href="{{ site.data.me.cv | relative_url }}" download class="tech-link w-fit">
+                          CV&nbsp;&darr;<span class="sr-only"> (scarica PDF)</span>
+                        </a>
+                      {% endif %}
+                    </nav>
 
-      </main>
-    </div>
-    {% include footer.html %}
-  </div>
+                    <!-- Link social -->
+                    {% if site.data.me.socials %}
+                    <div
+                        class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-wrap gap-x-4 gap-y-2"
+                    >
+                        {% for item in site.data.me.socials %}
+                        <a
+                            href="{{ item.url }}"
+                            target="_blank"
+                            rel="me noopener noreferrer"
+                            class="tech-link w-fit"
+                        >
+                            {{ item.label }}&nbsp;&#8599;<span class="sr-only">
+                                (si apre in una nuova scheda)</span
+                            >
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </aside>
 
-  <script>lucide.createIcons();</script>
-  <script>
-    const themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const html = document.documentElement;
-        const isDark = html.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        if (window.lucide) lucide.createIcons();
-      });
-    }
-  </script>
+                <!-- COLONNA DESTRA: Bio, Progetti e Mini-Blog -->
+                <main class="md:col-span-8 space-y-12">
+                    <!-- Bio breve -->
+                    <section class="space-y-3">
+                        <h2
+                            class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white"
+                        >
+                            Hi there,
+                        </h2>
+                        <p
+                            class="text-sm leading-relaxed text-neutral-800 dark:text-neutral-300"
+                        >
+                            {{site.data.me.bio}}
+                        </p>
+                    </section>
 
-</body>
+                    <!-- Progetti da _data/projects.yml -->
+                    <section id="progetti" class="space-y-4">
+                        <div
+                            class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between"
+                        >
+                            <h2
+                                class="text-sm font-bold uppercase tracking-wider"
+                            >
+                                projects.
+                            </h2>
+                        </div>
+
+                        {% assign featured_projects = site.data.projects |
+                        where: "featured", true %} {% if featured_projects.size
+                        > 0 %}
+                        <div
+                            class="divide-y divide-neutral-200 dark:divide-neutral-800/80"
+                        >
+                            {% for project in featured_projects limit: 3 %}
+                            <article
+                                class="py-4 flex items-start justify-between gap-4"
+                            >
+                                <div class="flex items-start gap-4 min-w-0">
+                                    {% include project-icon.html
+                                    icon=project.icon color=project.color
+                                    fg=project.fg %}
+                                    <div class="min-w-0">
+                                        {% if project.repo and project.repo !=
+                                        "" %}
+                                        <a
+                                            href="{{ project.repo }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="font-semibold tech-link"
+                                        >
+                                            {{ project.title }}
+                                        </a>
+                                        {% else %}
+                                        <span class="font-semibold"
+                                            >{{ project.title }}</span
+                                        >
+                                        {% endif %}
+                                        <p
+                                            class="text-sm text-neutral-600 dark:text-neutral-400 mt-1"
+                                        >
+                                            {{ project.description }}
+                                        </p>
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 hidden sm:inline"
+                                >
+                                    {{ project.stack }}
+                                </span>
+                            </article>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-sm dark:text-neutral-400 text-neutral-500 py-4">
+                            Nessun progetto in evidenza.
+                        </p>
+                        {% endif %}
+
+                        <div class="pt-2 text-xs">
+                            <a
+                                href="{{ '/projects.html' | relative_url }}"
+                                class="tech-link"
+                                >all projects &rarr;
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Mini-blog secondario da _posts/ -->
+                    <section id="note" class="space-y-4">
+                        <div
+                            class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between"
+                        >
+                            <h2
+                                class="text-sm font-bold uppercase tracking-wider"
+                            >
+                                Blog.
+                            </h2>
+                        </div>
+
+                        <ul
+                            class="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 text-xs"
+                        >
+                            {% for post in site.posts limit:3 %}
+                            <li class="py-3">
+                                <div
+                                    class="flex items-baseline justify-between gap-4"
+                                >
+                                    <a
+                                        href="{{ post.url | relative_url }}"
+                                        class="tech-link text-sm text-left font-medium cursor-pointer"
+                                    >
+                                        {{ post.title }}
+                                    </a>
+                                    <span class="dark:text-neutral-400 text-neutral-500 shrink-0"
+                                        >{{ post.date | date: "%Y-%m-%d"
+                                        }}</span
+                                    >
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                        {% if site.posts.size > 3 %}
+                        <a
+                            href="{{ '/notes.html' | relative_url }}"
+                            class="inline-block mt-3 text-xs underline underline-offset-4 hover:opacity-70"
+                        >
+                            see more posts &rarr;
+                        </a>
+                        {% endif %}
+                    </section>
+                </main>
+            </div>
+            {% include footer.html %}
+        </div>
+
+        <script>
+            lucide.createIcons();
+        </script>
+        <script>
+            const themeBtn = document.getElementById("theme-toggle");
+            if (themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    const html = document.documentElement;
+                    const isDark = html.classList.toggle("dark");
+                    localStorage.setItem("theme", isDark ? "dark" : "light");
+                    if (window.lucide) lucide.createIcons();
+                });
+            }
+        </script>
+    </body>
 </html>
