@@ -8,8 +8,7 @@ permalink: /404.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>404 | {{ site.data.me.username }}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">  <script>tailwind.config = { darkMode: 'class' };</script>
   <script>
     (function () {
       try {
@@ -42,10 +41,10 @@ permalink: /404.html
       <p class="text-sm text-neutral-600 dark:text-neutral-400">error 404</p>
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Page not found.</h1>
       <p class="text-sm text-neutral-800 dark:text-neutral-300 max-w-md">
-        La pagina che cerchi non esiste o è stata spostata.
+        The page you're looking for doesn't exist or has been moved.
       </p>
       <div class="pt-2 text-sm">
-        <a href="{{ '/' | relative_url }}" class="tech-link">&larr; torna alla home</a>
+        <a href="{{ '/' | relative_url }}" class="tech-link">&larr; back to home</a>
       </div>
     </main>
 

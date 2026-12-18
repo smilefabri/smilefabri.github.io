@@ -17,13 +17,8 @@
             property="og:description"
             content="{{ site.data.me.bio | strip_html | truncate: 155 }}"
         />
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                darkMode: "class",
-            };
-        </script>
-        <script>
+        <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+        <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>        <script>
             (function () {
                 const saved = localStorage.getItem("theme");
                 const prefersDark = window.matchMedia(
@@ -60,40 +55,36 @@
                 color: #0a0a0a;
             }
         </style>
-        <script src="https://unpkg.com/lucide@latest"></script>
+
     </head>
     <body
         class="bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150"
     >
-        <div class="max-w-5xl mx-auto px-6 py-12">
-            <div class="flex justify-end mb-6">
+        <div class="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+            <div class="flex justify-end mb-4 md:mb-6">
                 {% include theme-toggle.html %}
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-                <!-- COLONNA SINISTRA: Foto e info generali -->
-                <aside class="md:col-span-4 md:sticky md:top-12 space-y-5">
-                    {% if site.data.me.avatar %}
-                      <img
-                        src="{{ site.data.me.avatar | relative_url }}"
-                        alt="Foto profilo"
-                        class="w-36 h-36 object-cover shrink-0 rounded-xl"
-                      />
-                    {% else %}
-                      <div class="w-36 h-36 flex items-center justify-center shrink-0 select-none font-bold text-5xl tracking-tight bg-blue-600 text-white rounded-xl">
-                        {{ site.data.me.initials | default: "SF" }}
-                      </div>
-                    {% endif %}
+            <div class="grid grid-cols-1 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)] gap-8 md:gap-10 lg:gap-14 items-start">
+                <!-- COLONNA SINISTRA -->
+                <aside class="lg:sticky lg:top-12 space-y-5">
+                    <div class="flex items-center gap-4 md:block">
+                        {% if site.data.me.avatar %}
+                        <img
+                            src="{{ site.data.me.avatar | relative_url }}"
+                            alt="Foto profilo"
+                            class="w-20 h-20 md:w-32 md:h-32 lg:w-36 lg:h-36 object-cover shrink-0 rounded-xl"
+                        />
+                        {% else %}
+                        <div class="w-20 h-20 md:w-32 md:h-32 lg:w-36 lg:h-36 flex items-center justify-center shrink-0 select-none font-bold text-3xl md:text-5xl tracking-tight bg-blue-600 text-white rounded-xl">
+                            {{ site.data.me.initials | default: "SF" }}
+                        </div>
+                        {% endif %}
 
-                    <div>
-                        <h1 class="text-xl font-bold tracking-tight">
-                            {{site.data.me.username}}
-                        </h1>
-                        <p
-                            class="text-sm text-neutral-600 dark:text-neutral-400 mt-1"
-                        >
-                            {{site.data.me.role}}
-                        </p>
+                        <div class="md:mt-5">
+                            <h1 class="text-xl font-bold tracking-tight">{{site.data.me.username}}</h1>
+                            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{{site.data.me.role}}</p>
+                        </div>
                     </div>
 
                     <div
@@ -109,54 +100,40 @@
                         </p>
 
                     </div>
-                    <nav class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-col gap-2">
-                      <a href="{{ '/projects.html' | relative_url }}" class="tech-link w-fit">Projects &rarr;</a>
-                      <a href="{{ '/notes.html' | relative_url }}" class="tech-link w-fit">Blog &rarr;</a>
-                      {% if site.data.me.cv %}
-                        <a href="{{ site.data.me.cv | relative_url }}" download class="tech-link w-fit">
-                          CV&nbsp;&darr;<span class="sr-only"> (scarica PDF)</span>
+                    <nav class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-row flex-wrap justify-center gap-x-5 gap-y-1 md:flex-col md:justify-start md:gap-2">
+                        <a href="{{ '/projects.html' | relative_url }}" class="tech-link w-fit py-1">Projects &rarr;</a>
+                        <a href="{{ '/notes.html' | relative_url }}" class="tech-link w-fit py-1">Blog &rarr;</a>
+                        {% if site.data.me.cv %}
+                        <a href="{{ site.data.me.cv | relative_url }}" download class="tech-link w-fit py-1">
+                            CV&nbsp;&darr;<span class="sr-only"> (download PDF)</span>
                         </a>
-                      {% endif %}
+                        {% endif %}
                     </nav>
 
                     <!-- Link social -->
                     {% if site.data.me.socials %}
-                    <div
-                        class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-wrap gap-x-4 gap-y-2"
-                    >
+                    <div class="border-t border-neutral-300 dark:border-neutral-800 pt-4 text-sm flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-1">
                         {% for item in site.data.me.socials %}
-                        <a
-                            href="{{ item.url }}"
-                            target="_blank"
-                            rel="me noopener noreferrer"
-                            class="tech-link w-fit"
-                        >
-                            {{ item.label }}&nbsp;&#8599;<span class="sr-only">
-                                (si apre in una nuova scheda)</span
-                            >
+                        <a href="{{ item.url }}" target="_blank" rel="me noopener noreferrer" class="tech-link w-fit py-1">
+                            {{ item.label }}&nbsp;&#8599;
                         </a>
                         {% endfor %}
                     </div>
                     {% endif %}
                 </aside>
 
-                <!-- COLONNA DESTRA: Bio, Progetti e Mini-Blog -->
-                <main class="md:col-span-8 space-y-12">
-                    <!-- Bio breve -->
+                <!-- COLONNA DESTRA -->
+                <main class="min-w-0 space-y-10 md:space-y-12">
                     <section class="space-y-3">
-                        <h2
-                            class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white"
-                        >
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-950 dark:text-white">
                             Hi there,
                         </h2>
-                        <p
-                            class="text-sm leading-relaxed text-neutral-800 dark:text-neutral-300"
-                        >
+                        <p class="text-sm lg:text-base leading-relaxed max-w-[75ch] text-neutral-800 dark:text-neutral-300">
                             {{site.data.me.bio}}
                         </p>
                     </section>
 
-                    <!-- Progetti da _data/projects.yml -->
+                    <!-- Projects -->
                     <section id="progetti" class="space-y-4">
                         <div
                             class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between"
@@ -168,23 +145,17 @@
                             </h2>
                         </div>
 
-                        {% assign featured_projects = site.data.projects |
-                        where: "featured", true %} {% if featured_projects.size
-                        > 0 %}
-                        <div
-                            class="divide-y divide-neutral-200 dark:divide-neutral-800/80"
-                        >
-                            {% for project in featured_projects limit: 3 %}
-                            <article
-                                class="py-4 flex items-start justify-between gap-4"
-                            >
-                                <div class="flex items-start gap-4 min-w-0">
-                                    {% include project-icon.html
-                                    icon=project.icon color=project.color
-                                    fg=project.fg %}
-                                    <div class="min-w-0">
-                                        {% if project.repo and project.repo !=
-                                        "" %}
+                        {% assign home_limit = site.home.projects_limit | default: 6 %}
+                        {% assign featured_projects = site.data.projects | where: "featured", true %}
+
+                        {% if featured_projects.size > 0 %}
+                        <div class="divide-y divide-neutral-200 dark:divide-neutral-800/80">
+                            {% for project in featured_projects limit: home_limit %}
+                            <article class="py-4 flex items-start justify-between gap-4">
+                                <div class="flex items-start gap-3 sm:gap-4 min-w-0">
+                                    {% include project-icon.html icon=project.icon color=project.color fg=project.fg %}
+                                    <div class="min-w-0 break-words">
+                                        {% if project.repo and project.repo != "" %}
                                         <a
                                             href="{{ project.repo }}"
                                             target="_blank"
@@ -194,20 +165,17 @@
                                             {{ project.title }}
                                         </a>
                                         {% else %}
-                                        <span class="font-semibold"
-                                            >{{ project.title }}</span
-                                        >
+                                        <span class="font-semibold">{{ project.title }}</span>
                                         {% endif %}
-                                        <p
-                                            class="text-sm text-neutral-600 dark:text-neutral-400 mt-1"
-                                        >
+                                        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
                                             {{ project.description }}
                                         </p>
+                                        <span class="block sm:hidden text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                                            {{ project.stack }}
+                                        </span>
                                     </div>
                                 </div>
-                                <span
-                                    class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 hidden sm:inline"
-                                >
+                                <span class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 hidden sm:inline">
                                     {{ project.stack }}
                                 </span>
                             </article>
@@ -215,61 +183,55 @@
                         </div>
                         {% else %}
                         <p class="text-sm dark:text-neutral-400 text-neutral-500 py-4">
-                            Nessun progetto in evidenza.
+                            No projects have been published at this time.
                         </p>
                         {% endif %}
 
+                        {% if site.data.projects.size > home_limit %}
                         <div class="pt-2 text-xs">
-                            <a
-                                href="{{ '/projects.html' | relative_url }}"
-                                class="tech-link"
-                                >all projects &rarr;
+                            <a href="{{ '/projects.html' | relative_url }}" class="tech-link">
+                                all projects &rarr;
                             </a>
                         </div>
+                        {% endif %}
+
                     </section>
 
-                    <!-- Mini-blog secondario da _posts/ -->
+                    <!-- blog -->
+                    {% assign posts_limit = site.data.me.home_posts_limit | default: 3 %}
+
                     <section id="note" class="space-y-4">
-                        <div
-                            class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between"
-                        >
-                            <h2
-                                class="text-sm font-bold uppercase tracking-wider"
-                            >
-                                Blog.
-                            </h2>
+                        <div class="border-b border-neutral-900 dark:border-neutral-200 pb-2 flex items-baseline justify-between">
+                            <h2 class="text-sm font-bold uppercase tracking-wider">Blog.</h2>
                         </div>
 
-                        <ul
-                            class="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 text-xs"
-                        >
-                            {% for post in site.posts limit:3 %}
+                        {% if site.posts.size > 0 %}
+                        <ul class="divide-y divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 text-xs">
+                            {% for post in site.posts limit: posts_limit %}
                             <li class="py-3">
-                                <div
-                                    class="flex items-baseline justify-between gap-4"
-                                >
-                                    <a
-                                        href="{{ post.url | relative_url }}"
-                                        class="tech-link text-sm text-left font-medium cursor-pointer"
-                                    >
+                                <div class="flex items-baseline justify-between gap-4">
+                                    <a href="{{ post.url | relative_url }}" class="tech-link min-w-0 break-words text-sm text-left font-medium cursor-pointer">
                                         {{ post.title }}
                                     </a>
-                                    <span class="dark:text-neutral-400 text-neutral-500 shrink-0"
-                                        >{{ post.date | date: "%Y-%m-%d"
-                                        }}</span
-                                    >
+                                    <span class="dark:text-neutral-400 text-neutral-500 shrink-0 whitespace-nowrap">
+                                        {{ post.date | date: "%Y-%m-%d" }}
+                                    </span>
                                 </div>
                             </li>
                             {% endfor %}
                         </ul>
 
-                        {% if site.posts.size > 3 %}
-                        <a
-                            href="{{ '/notes.html' | relative_url }}"
-                            class="inline-block mt-3 text-xs underline underline-offset-4 hover:opacity-70"
-                        >
-                            see more posts &rarr;
-                        </a>
+                        {% if site.posts.size > posts_limit %}
+                        <div class="pt-2 text-xs">
+                            <a href="{{ '/notes.html' | relative_url }}" class="tech-link">
+                                see more posts &rarr;
+                            </a>
+                        </div>
+                        {% endif %}
+                        {% else %}
+                        <p class="text-sm dark:text-neutral-400 text-neutral-500 py-4">
+                            No posts have been published yet.
+                        </p>
                         {% endif %}
                     </section>
                 </main>

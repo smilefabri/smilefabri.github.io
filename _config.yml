@@ -1,3 +1,6 @@
 plugins:
   - jekyll-sitemap
   - jekyll-feed
+home:
+    projects_limit: 3
+    posts_limit: 3

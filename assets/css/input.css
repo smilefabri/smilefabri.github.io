@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  body {
+    @apply bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-neutral-900 dark:outline-neutral-100;
+  }
+}
+
+@layer components {
+  .tech-link {
+    @apply underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-4 hover:bg-neutral-900 hover:text-white hover:decoration-neutral-900 dark:hover:bg-white dark:hover:text-neutral-950 dark:hover:decoration-white px-0.5 transition-colors;
+  }
+}

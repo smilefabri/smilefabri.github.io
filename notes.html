@@ -2,11 +2,11 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Note &amp; Log — {{ site.data.me.name | default: "Portfolio" }}</title>
+  <title>Note &amp; Log,  {{ site.data.me.username | default: "Portfolio" }}</title>
   {% feed_meta %}
   <script>
     (function () {
@@ -24,56 +24,26 @@ layout: null
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
-  <style type="text/tailwindcss">
-    @layer base {
-      html {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      body {
-        @apply bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        @apply outline-2 outline-offset-2 outline-neutral-900 dark:outline-neutral-100;
-      }
-    }
-    .tech-link {
-      @apply underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-4 hover:bg-neutral-900 hover:text-white hover:decoration-neutral-900 dark:hover:bg-white dark:hover:text-neutral-950 dark:hover:decoration-white px-0.5 transition-colors;
-    }
-  </style>
 </head>
-<body>
-  <div class="max-w-3xl mx-auto px-6 py-12 md:py-16">
-    <!-- Barra superiore: back + toggle tema -->
-    <header class="flex items-center justify-between mb-12 text-xs">
-      <a href="{{ '/' | relative_url }}" class="tech-link">&larr; back</a>
-      {% include theme-toggle.html %}
-    </header>
+<body class="bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150">
+    <div class="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16">
+      <header class="flex items-center justify-between mb-8 md:mb-12 text-xs">
+        <a href="{{ '/' | relative_url }}" class="tech-link py-2">&larr; back</a>
+        {% include theme-toggle.html %}
+      </header>
 
-    <main class="space-y-10">
-      <div class="flex items-baseline justify-between border-b border-neutral-300 dark:border-neutral-800 pb-4">
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight">Note &amp; Log.</h1>
-          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-            Appunti tecnici, esperimenti e log.
-          </p>
+      <main class="space-y-8 md:space-y-10">
+        <div class="flex items-baseline justify-between gap-4 border-b border-neutral-300 dark:border-neutral-800 pb-4">
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight">Note &amp; Log.</h1>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+              Appunti tecnici, esperimenti e log.
+            </p>
+          </div>
+          <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums shrink-0 whitespace-nowrap">{{ site.posts.size }} posts</span>
         </div>
-        <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums">{{ site.posts.size }} posts</span>
-      </div>
 
       {% if site.posts.size > 0 %}
         {% assign current_year = "" %}
@@ -101,18 +71,18 @@ layout: null
               </h3>
             {% endif %}
 
-            <article class="!mt-0 py-2.5 border-b border-neutral-200 dark:border-neutral-800/80 flex items-baseline justify-between gap-4">
-              <a href="{{ post.url | relative_url }}" class="text-sm font-medium tech-link">
+            <article class="!mt-0 py-3 border-b border-neutral-200 dark:border-neutral-800/80 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <a href="{{ post.url | relative_url }}" class="min-w-0 break-words text-sm lg:text-base font-medium tech-link w-fit">
                 {{ post.title }}
               </a>
-              <time datetime="{{ post.date | date_to_xmlschema }}" class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 tabular-nums">
+              <time datetime="{{ post.date | date_to_xmlschema }}" class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 whitespace-nowrap tabular-nums">
                 {{ post.date | date: "%Y-%m-%d" }}
               </time>
             </article>
           {% endfor %}
         </div>
       {% else %}
-        <p class="text-sm dark:text-neutral-400 text-neutral-500">Nessuna nota pubblicata al momento.</p>
+        <p class="text-sm dark:text-neutral-400 text-neutral-500">No notes have been published at this time.</p>
       {% endif %}
     </main>
     {% include footer.html %}

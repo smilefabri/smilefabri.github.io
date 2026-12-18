@@ -2,12 +2,12 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   {% feed_meta %}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Progetti — {{ site.data.me.name | default: "Portfolio" }}</title>
+  <title>Projects, {{ site.data.me.username | default: "Portfolio" }}</title>
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -19,12 +19,10 @@ layout: null
       }
     })();
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -37,43 +35,25 @@ layout: null
       },
     };
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style type="text/tailwindcss">
-    @layer base {
-      html {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-      body {
-        @apply bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        @apply outline-2 outline-offset-2 outline-neutral-900 dark:outline-neutral-100;
-      }
-    }
-    .tech-link {
-      @apply underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-4 hover:bg-neutral-900 hover:text-white hover:decoration-neutral-900 dark:hover:bg-white dark:hover:text-neutral-950 dark:hover:decoration-white px-0.5 transition-colors;
-    }
-  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
-<body>
-  <div class="max-w-3xl mx-auto px-6 py-12 md:py-16">
-    <!-- Barra superiore: back + toggle tema -->
-    <header class="flex items-center justify-between mb-12 text-xs">
-      <a href="{{ '/' | relative_url }}" class="tech-link">&larr; back</a>
-      {% include theme-toggle.html %}
-    </header>
+<body class="bg-[#f7f7f5] text-neutral-900 dark:bg-[#0d0e11] dark:text-neutral-100 antialiased transition-colors duration-150">
+    <div class="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16">
+      <header class="flex items-center justify-between mb-8 md:mb-12 text-xs">
+        <a href="{{ '/' | relative_url }}" class="tech-link py-2">&larr; back</a>
+        {% include theme-toggle.html %}
+      </header>
 
-    <main class="space-y-12">
-      <div class="flex items-baseline justify-between border-b border-neutral-300 dark:border-neutral-800 pb-4">
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight">Progetti.</h1>
-          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-            Esperimenti, strumenti e sistemi divisi per ambito.
-          </p>
+      <main class="space-y-10 md:space-y-12">
+        <div class="flex items-baseline justify-between gap-4 border-b border-neutral-300 dark:border-neutral-800 pb-4">
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight">Projects.</h1>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+              Experiments, instruments, and systems categorized by field.
+            </p>
+          </div>
+          <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums shrink-0 whitespace-nowrap">{{ site.data.projects.size }} items</span>
         </div>
-        <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums">{{ site.data.projects.size }} items</span>
-      </div>
 
       {% assign areas = "Robotica,Elettronica,Software,Homelab" | split: "," %}
 
@@ -81,46 +61,49 @@ layout: null
         {% for area in areas %}
           {% assign area_projects = site.data.projects | where: "area", area %}
           {% if area_projects.size > 0 %}
-            <section class="space-y-4">
-              <div class="flex items-baseline justify-between border-b border-neutral-300 dark:border-neutral-800 pb-2">
-                <h2 class="text-xs uppercase tracking-widest dark:text-neutral-400 text-neutral-500">{{ area }}</h2>
-                <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums">{{ area_projects.size }}</span>
-              </div>
+          <section class="space-y-3 md:space-y-4">
+            <div class="flex items-baseline justify-between border-b border-neutral-300 dark:border-neutral-800 pb-2">
+              <h2 class="text-xs lg:text-sm uppercase tracking-widest dark:text-neutral-400 text-neutral-500">{{ area }}</h2>
+              <span class="text-xs dark:text-neutral-400 text-neutral-500 tabular-nums">{{ area_projects.size }}</span>
+            </div>
 
               <div class="divide-y divide-neutral-200 dark:divide-neutral-800/80">
                 {% for project in area_projects %}
-                  <article class="py-4 flex items-start justify-between gap-4">
-                    <div class="flex items-start gap-4 min-w-0">
-                      {% include project-icon.html icon=project.icon color=project.color fg=project.fg %}
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-3 flex-wrap">
-                          {% if project.repo and project.repo != "" %}
-                            <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer" class="font-semibold tech-link">
-                              {{ project.title }}
-                            </a>
-                          {% else %}
-                            <span class="font-semibold">{{ project.title }}</span>
-                          {% endif %}
-                          {% if project.status and project.status != "" %}
-                            <span class="text-xs dark:text-neutral-400 text-neutral-500">[{{ project.status }}]</span>
-                          {% endif %}
-                        </div>
-                        <p class="text-sm text-neutral-600 dark:text-neutral-400 text-neutral-500 mt-1">
-                          {{ project.description }}
-                        </p>
+                <article class="py-4 flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3 sm:gap-4 min-w-0">
+                    {% include project-icon.html icon=project.icon color=project.color fg=project.fg %}
+                    <div class="min-w-0 break-words">
+                      <div class="flex items-center gap-x-3 gap-y-1 flex-wrap">
+                        {% if project.repo and project.repo != "" %}
+                          <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer" class="font-semibold lg:text-lg tech-link">
+                            {{ project.title }}
+                          </a>
+                        {% else %}
+                          <span class="font-semibold lg:text-lg">{{ project.title }}</span>
+                        {% endif %}
+                        {% if project.status and project.status != "" %}
+                          <span class="text-xs dark:text-neutral-400 text-neutral-500">[{{ project.status }}]</span>
+                        {% endif %}
                       </div>
+                      <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                        {{ project.description }}
+                      </p>
+                      <span class="block sm:hidden text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                        {{ project.stack }}
+                      </span>
                     </div>
-                    <span class="text-xs dark:text-neutral-400 text-neutral-500  shrink-0 hidden sm:inline">
-                      {{ project.stack }}
-                    </span>
-                  </article>
+                  </div>
+                  <span class="text-xs dark:text-neutral-400 text-neutral-500 shrink-0 hidden sm:inline">
+                    {{ project.stack }}
+                  </span>
+                </article>
                 {% endfor %}
               </div>
             </section>
           {% endif %}
         {% endfor %}
       {% else %}
-        <p class="text-sm text-neutral-500">Nessun progetto presente in <code>_data/projects.yml</code>.</p>
+        <p class="text-sm text-neutral-500">No projects available.</p>
       {% endif %}
     </main>
     {% include footer.html %}

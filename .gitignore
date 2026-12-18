@@ -1,5 +1,17 @@
+# Jekyll
 _site/
 .jekyll-cache/
+.jekyll-metadata
 .sass-cache/
+
+# Node
+node_modules/
+
+# Ruby
 .bundle/
 vendor/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/

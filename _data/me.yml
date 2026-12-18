@@ -1,8 +1,8 @@
 name: "fabrizio"
 username: "Smilefabri"
-cv: /asset/fabrizio_cv.pdf
+cv: /assets/fabrizio_cv.pdf
 initials: "JA"
-avatar: "/asset/avatar.svg"
+avatar: "/assets/avatar.svg"
 avatar_bg: "bg-amber-400"
 avatar_fg: "text-neutral-950"
 
@@ -14,8 +14,6 @@ bio: >
   I'm software developer focused on robotics and AI, with a minimalist mindset and a hands-on maker attitude. I write clean code in Python, TypeScript, and Java, and I'm currently learning Rust. Outside work, I build hardware gadgets, small games, and recreations of existing software to reverse-engineer how it works: for me, the best way to understand technology is to build it from scratch.
 
 socials:
-  - label: "email"
-    url: "fabriagbonson@gmail.com"
   - label: "github"
     url: "https://github.com/smilefabri"
   - label: "linkedin"
